@@ -317,7 +317,7 @@ ur:{
  note_visitor:"زائرین کے لیے حقّک: ہوٹل، پروازیں، کار کرایہ، اسٹور، ٹیلی کام وغیرہ — مفت۔",
  note_citizen:"شہریوں کے لیے حقّک: کام، رہائش، بینک، سرکاری خدمات وغیرہ — مفت۔",
  hero:"آپ کے ساتھ کیا ہوا؟",
- lead:"اپنی زبان میں ایک جملے میں لکھیں۔ ہم مفت میں صحیح ادارے کے لیے سرکاری خط اور فارم کے لیے مختصر خلاصہ تیار کرتے ہیں، ساتھ میں دستاویزات کی فہرست، مدت اور سرکاری چینل۔ نہ لمبے فارم، نہ کوئی فیس۔",
+ lead:"اپنی زبان میں ایک جملے میں لکھیں۔ ہم مفت میں صحیح ادارے کے لیے سرکاری خط اور فارم کے لیے مختصر خلاصہ تیار کرتے ہیں، ساتھ میں دستاویزات کی فہرست، مدت اور سرکاری چینل۔ نہ لمبے فارم، نہ کوئی فیس۔", notgov:"ایک نجی مفت خدمت — سرکاری ادارہ نہیں۔", skip:"اپنا مسئلہ لکھنے پر جائیں",
  routes:"سب سے زیادہ طلب کیے گئے راستے", routes_hint:"اپنا راستہ چنیں، یا مسئلہ لکھیں اور ہم ادارہ بتائیں گے",
  auto_hint:"یا نیچے لکھ دیں، ہم خود پہچان لیں گے۔",
  problem_label:"اپنا مسئلہ لکھیں", placeholder:"مثال: میری تنخواہ نہیں آئی، مالک مکان نے ڈپازٹ واپس نہیں کیا...",
@@ -346,7 +346,7 @@ hi:{
  note_visitor:"आगंतुकों के लिए हक़्क़क: होटल, उड़ानें, कार किराया, स्टोर, टेलीकॉम आदि — मुफ़्त।",
  note_citizen:"नागरिकों के लिए हक़्क़क: काम, आवास, बैंक, सरकारी सेवाएं आदि — मुफ़्त।",
  hero:"आपके साथ क्या हुआ?",
- lead:"अपनी भाषा में एक वाक्य में लिखें। हम मुफ़्त में सही विभाग के लिए औपचारिक पत्र और फ़ॉर्म के लिए छोटा सारांश तैयार करते हैं, साथ में दस्तावेज़ों की सूची, समय-सीमा और आधिकारिक चैनल। न लंबे फ़ॉर्म, न कोई शुल्क।",
+ lead:"अपनी भाषा में एक वाक्य में लिखें। हम मुफ़्त में सही विभाग के लिए औपचारिक पत्र और फ़ॉर्म के लिए छोटा सारांश तैयार करते हैं, साथ में दस्तावेज़ों की सूची, समय-सीमा और आधिकारिक चैनल। न लंबे फ़ॉर्म, न कोई शुल्क।", notgov:"एक निजी मुफ़्त सेवा — सरकारी संस्था नहीं।", skip:"अपनी समस्या लिखने पर जाएँ",
  routes:"सबसे ज़्यादा मांगे गए रास्ते", routes_hint:"अपना रास्ता चुनें, या समस्या लिखें और हम विभाग बताएंगे",
  auto_hint:"या नीचे लिख दें, हम खुद पहचान लेंगे।",
  problem_label:"अपनी समस्या लिखें", placeholder:"उदाहरण: मेरा वेतन नहीं आया, मकान मालिक ने जमा राशि नहीं लौटाई...",
@@ -375,7 +375,7 @@ bn:{
  note_visitor:"দর্শনার্থীদের জন্য হাক্কাক: হোটেল, ফ্লাইট, গাড়ি ভাড়া, দোকান, টেলিকম ইত্যাদি — বিনামূল্যে।",
  note_citizen:"নাগরিকদের জন্য হাক্কাক: কাজ, বাসস্থান, ব্যাংক, সরকারি সেবা ইত্যাদি — বিনামূল্যে।",
  hero:"আপনার সাথে কী হয়েছে?",
- lead:"আপনার ভাষায় এক বাক্যে লিখুন। আমরা বিনামূল্যে সঠিক কর্তৃপক্ষের জন্য আনুষ্ঠানিক চিঠি ও ফর্মের জন্য সংক্ষিপ্ত সারাংশ তৈরি করি, সাথে সংযুক্তির তালিকা, সময়সীমা ও সরকারি চ্যানেল।",
+ lead:"আপনার ভাষায় এক বাক্যে লিখুন। আমরা বিনামূল্যে সঠিক কর্তৃপক্ষের জন্য আনুষ্ঠানিক চিঠি ও ফর্মের জন্য সংক্ষিপ্ত সারাংশ তৈরি করি, সাথে সংযুক্তির তালিকা, সময়সীমা ও সরকারি চ্যানেল।", notgov:"একটি বেসরকারি বিনামূল্যের সেবা — সরকারি সংস্থা নয়।", skip:"আপনার সমস্যা লেখার জায়গায় যান",
  routes:"সবচেয়ে বেশি চাওয়া পথ", routes_hint:"আপনার পথ বেছে নিন, অথবা সমস্যা লিখুন, আমরা কর্তৃপক্ষ খুঁজে দেব",
  auto_hint:"অথবা নিচে লিখুন, আমরা নিজেই চিনে নেব।",
  problem_label:"আপনার সমস্যা লিখুন", placeholder:"উদাহরণ: আমার বেতন আসেনি, বাড়িওয়ালা জামানত ফেরত দেয়নি...",
@@ -404,7 +404,7 @@ tl:{
  note_visitor:"Haqqak para sa bisita: hotel, flight, car rental, tindahan, telecom at iba pa — libre.",
  note_citizen:"Haqqak para sa mamamayan: trabaho, tirahan, bangko, serbisyo ng gobyerno at iba pa — libre.",
  hero:"Ano ang nangyari sa iyo?",
- lead:"Isulat sa isang pangungusap, sa sarili mong salita. Libre naming ihahanda ang pormal na liham at maikling buod para sa form ng tamang ahensya, kasama ang listahan ng mga kalakip, deadline at opisyal na channel.",
+ lead:"Isulat sa isang pangungusap, sa sarili mong salita. Libre naming ihahanda ang pormal na liham at maikling buod para sa form ng tamang ahensya, kasama ang listahan ng mga kalakip, deadline at opisyal na channel.", notgov:"Pribado at libreng serbisyo — hindi ahensya ng gobyerno.", skip:"Lumaktaw sa paglalarawan ng problema",
  routes:"Pinakamadalas na ruta", routes_hint:"Piliin ang ruta mo, o ilarawan ang problema at hahanapin namin ang ahensya",
  auto_hint:"O isulat lang sa ibaba at kikilalanin namin ito.",
  problem_label:"Ilarawan ang problema mo", placeholder:"Halimbawa: hindi dumating ang sahod ko, hindi ibinalik ng landlord ang deposito...",
@@ -427,3 +427,119 @@ tl:{
  letter_note:"Nasa Arabic ang liham at buod dahil tumatanggap ang mga opisyal na ahensya ng kahilingan sa Arabic."
 }
 };
+
+HK.i18nExtra = {
+ar:{
+ title:"حقّك — وش صار معك؟", rights_title:"حقوقي", req_title:"طلباتي",
+ about:"حقّك خدمة مجانية من Zeusco: تكتب مشكلتك ونرتّب خطاباً رسمياً بالعربية ونرشدك للقناة الرسمية. ما فيه حساب، وما نرسل خطابك لأي جهة.",
+ privacy_page:"صفحة الخصوصية", downloads:"التنزيلات",
+ example:"عرض مثال توضيحي", example_hide:"إخفاء المثال",
+ example_note:"هذا مثال توضيحي فقط، وليس خطابك. الوقائع هنا للعرض.",
+ need_arabic:"اكتب الوقائع بالعربية. الخطاب الرسمي يُكتب بالعربية، ولا نضع نصاً بلغة أخرى في خانة الوقائع.",
+ guides_ar_only:"دليل الحقوق متاح بالعربية. بدّل اللغة إلى العربية لقراءته.",
+ skip_rights:"تخطَّ إلى دليل الحقوق", skip_requests:"تخطَّ إلى طلباتك",
+ guide_tabs:"أدلة الحقوق"
+},
+en:{
+ title:"Haqqak — What happened to you?", rights_title:"My rights", req_title:"My requests",
+ about:"Haqqak is a free service from Zeusco: you describe the problem, and we prepare a formal letter in Arabic and point you to the official channel. There is no account, and we do not send your letter to any authority.",
+ privacy_page:"Privacy page", downloads:"Downloads",
+ example:"See a labeled example", example_hide:"Hide the example",
+ example_note:"This is a labeled example only, not your letter. The facts here are for illustration.",
+ need_arabic:"Please write the facts in Arabic. The official letter is in Arabic, and text in another language is not placed in the facts section.",
+ guides_ar_only:"The rights guide is available in Arabic. Switch the language to Arabic to read it.",
+ skip_rights:"Skip to the rights guide", skip_requests:"Skip to your requests",
+ guide_tabs:"Rights guides"
+},
+ur:{
+ title:"حقّک — آپ کے ساتھ کیا ہوا؟", rights_title:"میرے حقوق", req_title:"میری درخواستیں",
+ about:"حقّک Zeusco کی مفت خدمت ہے: آپ مسئلہ لکھتے ہیں، ہم عربی میں سرکاری خط تیار کرتے ہیں اور سرکاری چینل بتاتے ہیں۔ کوئی اکاؤنٹ نہیں، اور ہم آپ کا خط کسی ادارے کو نہیں بھیجتے۔",
+ privacy_page:"رازداری کا صفحہ", downloads:"ڈاؤن لوڈز",
+ example:"وضاحتی مثال دیکھیں", example_hide:"مثال چھپائیں",
+ example_note:"یہ صرف وضاحتی مثال ہے، آپ کا خط نہیں۔ یہاں کے واقعات صرف نمائش کے لیے ہیں۔",
+ need_arabic:"براہ کرم واقعات عربی میں لکھیں۔ سرکاری خط عربی میں ہوتا ہے، اور کسی اور زبان کا متن واقعات والے حصے میں نہیں رکھا جاتا۔",
+ guides_ar_only:"حقوق کی رہنمائی عربی میں دستیاب ہے۔ پڑھنے کے لیے زبان عربی کر لیں۔",
+ skip_rights:"حقوق کی رہنمائی پر جائیں", skip_requests:"اپنی درخواستوں پر جائیں",
+ guide_tabs:"حقوق کی رہنمائیاں"
+},
+hi:{
+ title:"हक़्क़क — आपके साथ क्या हुआ?", rights_title:"मेरे अधिकार", req_title:"मेरे अनुरोध",
+ about:"हक़्क़क Zeusco की मुफ़्त सेवा है: आप समस्या लिखते हैं, हम अरबी में औपचारिक पत्र तैयार करते हैं और आधिकारिक चैनल बताते हैं। कोई खाता नहीं है, और हम आपका पत्र किसी विभाग को नहीं भेजते।",
+ privacy_page:"गोपनीयता पृष्ठ", downloads:"डाउनलोड",
+ example:"एक उदाहरण देखें", example_hide:"उदाहरण छिपाएँ",
+ example_note:"यह केवल एक उदाहरण है, आपका पत्र नहीं। यहाँ के तथ्य केवल प्रदर्शन के लिए हैं।",
+ need_arabic:"कृपया तथ्य अरबी में लिखें। आधिकारिक पत्र अरबी में होता है, और किसी अन्य भाषा का पाठ तथ्यों वाले भाग में नहीं रखा जाता।",
+ guides_ar_only:"अधिकार मार्गदर्शिका अरबी में उपलब्ध है। पढ़ने के लिए भाषा अरबी करें।",
+ skip_rights:"अधिकार मार्गदर्शिका पर जाएँ", skip_requests:"अपने अनुरोधों पर जाएँ",
+ guide_tabs:"अधिकार मार्गदर्शिकाएँ"
+},
+bn:{
+ title:"হাক্কাক — আপনার সাথে কী হয়েছে?", rights_title:"আমার অধিকার", req_title:"আমার অনুরোধ",
+ about:"হাক্কাক Zeusco-এর বিনামূল্যের সেবা: আপনি সমস্যা লেখেন, আমরা আরবিতে আনুষ্ঠানিক চিঠি তৈরি করি এবং সরকারি চ্যানেল দেখাই। কোনো অ্যাকাউন্ট নেই, এবং আমরা আপনার চিঠি কোনো কর্তৃপক্ষে পাঠাই না।",
+ privacy_page:"গোপনীয়তার পাতা", downloads:"ডাউনলোড",
+ example:"একটি উদাহরণ দেখুন", example_hide:"উদাহরণ লুকান",
+ example_note:"এটি শুধু একটি উদাহরণ, আপনার চিঠি নয়। এখানকার ঘটনা শুধু দেখানোর জন্য।",
+ need_arabic:"অনুগ্রহ করে ঘটনা আরবিতে লিখুন। সরকারি চিঠি আরবিতে হয়, এবং অন্য ভাষার লেখা ঘটনার অংশে রাখা হয় না।",
+ guides_ar_only:"অধিকার নির্দেশিকা আরবিতে পাওয়া যায়। পড়তে ভাষা আরবি করুন।",
+ skip_rights:"অধিকার নির্দেশিকায় যান", skip_requests:"আপনার অনুরোধে যান",
+ guide_tabs:"অধিকার নির্দেশিকা"
+},
+tl:{
+ title:"Haqqak — Ano ang nangyari sa iyo?", rights_title:"Mga karapatan ko", req_title:"Mga kahilingan ko",
+ about:"Ang Haqqak ay libreng serbisyo mula sa Zeusco: ilalarawan mo ang problema, ihahanda namin ang pormal na liham sa Arabic, at ituturo ang opisyal na channel. Walang account, at hindi namin ipinapadala ang liham mo sa anumang ahensya.",
+ privacy_page:"Pahina ng privacy", downloads:"Mga download",
+ example:"Tingnan ang halimbawa", example_hide:"Itago ang halimbawa",
+ example_note:"Halimbawa lamang ito, hindi ang liham mo. Ang mga katotohanan dito ay para sa pagpapakita lamang.",
+ need_arabic:"Isulat ang mga katotohanan sa Arabic. Nasa Arabic ang opisyal na liham, at hindi inilalagay sa bahagi ng mga katotohanan ang teksto sa ibang wika.",
+ guides_ar_only:"Available sa Arabic ang gabay sa mga karapatan. Palitan ang wika sa Arabic para basahin ito.",
+ skip_rights:"Lumaktaw sa gabay sa mga karapatan", skip_requests:"Lumaktaw sa mga kahilingan mo",
+ guide_tabs:"Mga gabay sa karapatan"
+}
+};
+
+/* Guide chrome is translated. Body text stays in Arabic unless a faithful translation is provided.
+   English bodies below follow the Arabic source; other languages hide the body and point to Arabic. */
+HK.guideText = {
+ar:{
+ work:{name:"عمل"}, consumer:{name:"مستهلك"}, gov:{name:"حكومي"}, residency:{name:"إقامة"}
+},
+en:{
+ work:{
+  name:"Work",
+  sub:"Unpaid salary, contract breach, unfair dismissal, end-of-service benefit",
+  evidence:["Employment contract from the Qiwa platform","Latest payroll records or a bank statement showing whether pay was deposited","WhatsApp or email conversations with the employer","Copy of the iqama or ID"],
+  steps:["Gather your evidence first, before any submission","Open amicable settlement through the HRSD portal or Qiwa and sign in with Nafath","Submit your request with the employer establishment number, explain the problem clearly, and attach your documents","Receive the request number and follow the settlement sessions — they are often remote","If no settlement is reached, your case is referred to the labour court through Najiz"],
+  note:"Note: amicable settlement is the first stage of labour-dispute claims. If settlement is not reached, the claim is referred to the labour court within 21 working days from the first session, according to the HRSD service page. For the deadline to claim labour rights: check with the authority. The settlement stage is free.",
+  channel:"Official channel: amicable settlement — HRSD / Qiwa"
+ },
+ consumer:{
+  name:"Consumer",
+  sub:"Item not delivered, refund refused, commercial fraud, incorrect invoice",
+  evidence:["Invoice or order number","Proof of payment (a notice without full account numbers)","Photos of the product or service","Customer-service messages and the store's reply"],
+  steps:["Contact the store or service provider in writing and ask for a solution","Keep their complaint number and any reply","If it is not resolved, file a report with the Ministry of Commerce through the Balagh Tijari app or the number 1900","Follow your report with the report number"],
+  note:"Note: for refund or report-handling deadlines, check with the authority. Filing with the Ministry of Commerce is free.",
+  channel:"Official channel: Ministry of Commerce — consumer reports"
+ },
+ gov:{
+  name:"Government",
+  sub:"Administrative decision, delayed transaction, complaint against a government body",
+  evidence:["Transaction or request number at the authority","The decision or reply you received, and its date","Correspondence with the authority","Any document that supports your right"],
+  steps:["Object or complain to the same authority first through its official channels","Keep the request number and the submission date","If it is not handled, escalate to the competent higher authority","If the matter is a case against a government body, see the Board of Grievances and the Maeen platform"],
+  note:"Note: deadlines to object to administrative decisions differ by decision type. Check with the authority or the official deadline calculator on the Board of Grievances website before the deadline passes.",
+  channel:"Official channel: Board of Grievances"
+ },
+ residency:{
+  name:"Residency",
+  sub:"Iqama renewal, service transfer, exit and re-entry, final exit",
+  evidence:["Copy of the iqama and passport","Employment contract from Qiwa","Screenshots of the request status in Absher or Qiwa","Correspondence with the employer"],
+  steps:["Check your iqama and service status in Absher and Qiwa","Contact the employer in writing about the required procedure","If the procedure is not completed, contact Absher or the Ministry of Human Resources according to the service type","Keep the request numbers and follow them"],
+  note:"Note: iqama renewal and exit dates differ by case. Check with the authority before any validity period ends.",
+  channel:"Official channel: Absher — and the Ministry of Human Resources for labour services"
+ }
+},
+ur:{ work:{name:"کام"}, consumer:{name:"صارف"}, gov:{name:"سرکاری"}, residency:{name:"اقامہ"} },
+hi:{ work:{name:"काम"}, consumer:{name:"उपभोक्ता"}, gov:{name:"सरकारी"}, residency:{name:"इक़ामा"} },
+bn:{ work:{name:"কাজ"}, consumer:{name:"ভোক্তা"}, gov:{name:"সরকারি"}, residency:{name:"ইকামা"} },
+tl:{ work:{name:"Trabaho"}, consumer:{name:"Konsyumer"}, gov:{name:"Gobyerno"}, residency:{name:"Residency"} }
+};
+
