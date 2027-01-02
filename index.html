@@ -7,13 +7,6 @@
 <meta name="description" content="حقّك — خدمة مجانية للصياغة والإرشاد: اكتب مشكلتك بجملة وحدة ونرتّب لك خطاباً رسمياً ملخصاً للجهة ومرفقاتك ومهلة التصعيد وقناتها الرسمية.">
 <title>حقّك — وش صار معك؟</title>
 <link rel="canonical" href="https://haqqak.zeusco.org/">
-<link rel="alternate" hreflang="ar" href="https://haqqak.zeusco.org/?lang=ar">
-<link rel="alternate" hreflang="en" href="https://haqqak.zeusco.org/?lang=en">
-<link rel="alternate" hreflang="ur" href="https://haqqak.zeusco.org/?lang=ur">
-<link rel="alternate" hreflang="hi" href="https://haqqak.zeusco.org/?lang=hi">
-<link rel="alternate" hreflang="bn" href="https://haqqak.zeusco.org/?lang=bn">
-<link rel="alternate" hreflang="tl" href="https://haqqak.zeusco.org/?lang=tl">
-<link rel="alternate" hreflang="x-default" href="https://haqqak.zeusco.org/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="حقّك">
 <meta property="og:locale" content="ar_SA">
@@ -34,8 +27,7 @@
 <script>
 (function(){
   try {
-    var q = new URLSearchParams(location.search).get("lang");
-    var lang = q || localStorage.getItem("haqqak_muse_lang") || "ar";
+    var lang = localStorage.getItem("haqqak_muse_lang") || "ar";
     var rtl = { ar: 1, ur: 1 };
     if ({ ar:1, en:1, ur:1, hi:1, bn:1, tl:1 }[lang]) {
       document.documentElement.lang = lang;

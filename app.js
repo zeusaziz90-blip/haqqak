@@ -3,7 +3,6 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const KEY = "haqqak_muse_requests_v1";
   const LKEY = "haqqak_muse_lang";
-  const SITE = "https://haqqak.zeusco.org/";
   const state = { lang: "ar", who: "resident", route: null, style: "formal", view: "home", guide: "work", current: null };
 
   const extra = (k) => (HK.i18nExtra[state.lang] && HK.i18nExtra[state.lang][k]) || (HK.i18nExtra.ar && HK.i18nExtra.ar[k]);
@@ -176,15 +175,6 @@
     else { skip.href = "#problem"; skip.textContent = t("skip"); }
   }
 
-  function syncLangUrl() {
-    const url = new URL(location.href);
-    if (state.lang === "ar") url.searchParams.delete("lang");
-    else url.searchParams.set("lang", state.lang);
-    history.replaceState({}, "", url.pathname + url.search + url.hash);
-    const canon = document.querySelector('link[rel="canonical"]');
-    if (canon) canon.href = state.lang === "ar" ? SITE : SITE + "?lang=" + state.lang;
-  }
-
   function markArabicBits() {
     const ar = state.lang === "ar" ? null : "ar";
     ["#t-app", ".foot-brand b", "#example-letter", "#out-letter", "#out-summary"].forEach(sel => {
@@ -212,7 +202,7 @@
     $("#guide-tabs").setAttribute("aria-label", t("guide_tabs"));
     renderRoutes(); renderGuides(); renderRequests();
     if (state.current) renderResult(state.current);
-    syncSkip(); syncHeadings(); markArabicBits(); syncLangUrl();
+    syncSkip(); syncHeadings(); markArabicBits();
   }
 
   function renderRoutes() {
@@ -447,11 +437,7 @@
 
   /* ---------- init ---------- */
   $("#lang").innerHTML = HK.langs.map(l => '<option value="' + l.code + '">' + l.name + '</option>').join("");
-  try {
-    const q = new URLSearchParams(location.search).get("lang");
-    if (q && HK.i18n[q]) state.lang = q;
-    else { const s = localStorage.getItem(LKEY); if (s && HK.i18n[s]) state.lang = s; }
-  } catch {}
+  try { const s = localStorage.getItem(LKEY); if (s && HK.i18n[s]) state.lang = s; } catch {}
   $("#lang").value = state.lang;
   applyLang();
   window.HKTest = { detectRoute, buildLetter, needsArabicFacts };
