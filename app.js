@@ -130,7 +130,7 @@
     const L = HK.langs.find(l => l.code === state.lang) || HK.langs[0];
     document.documentElement.lang = L.code; document.documentElement.dir = L.dir;
     const map = { "t-tag": "tag", "t-rights": "rights", "t-requests": "requests", "t-who": "who", "who-resident": "resident", "who-visitor": "visitor", "who-citizen": "citizen",
-      "t-hero": "hero", "t-lead": "lead", "t-routes": "routes", "t-routes-hint": "routes_hint", "t-problem-label": "problem_label", "t-privacy-note": "privacy_note",
+      "t-hero": "hero", "t-lead": "lead", "t-notgov": "notgov", "t-skip": "skip", "t-routes": "routes", "t-routes-hint": "routes_hint", "t-problem-label": "problem_label", "t-privacy-note": "privacy_note",
       "t-style": "style", "style-formal": "formal", "style-brief": "brief", "t-name": "name", "t-ref": "ref", "t-city": "city", "t-generate": "generate",
       "t-rights-lead": "rights_lead", "t-req-lead": "req_lead", "t-foot1": "foot1", "t-foot2": "foot2", "t-terms": "terms", "t-privacy": "privacy" };
     for (const [id, k] of Object.entries(map)) { const el = document.getElementById(id); if (el) el.textContent = t(k); }
@@ -244,16 +244,52 @@
     setTimeout(() => window.print(), 50);
   }
 
+  /* ---------- radio groups: roving tabindex + arrows (RTL-aware) ---------- */
+  function selectRadio(group, el) { group.forEach(b => { const a = b === el; b.classList.toggle("active", a); b.setAttribute("aria-checked", a); b.tabIndex = a ? 0 : -1; }); }
+  document.addEventListener("keydown", (e) => {
+    const el = e.target.closest && e.target.closest('[role="radio"]'); if (!el) return;
+    const group = [...el.closest('[role="radiogroup"]').querySelectorAll('[role="radio"]')];
+    const rtl = document.documentElement.dir === "rtl";
+    let i = group.indexOf(el), n = null;
+    if (e.key === "ArrowDown") n = (i + 1) % group.length;
+    else if (e.key === "ArrowUp") n = (i - 1 + group.length) % group.length;
+    else if (e.key === "ArrowRight") n = (i + (rtl ? -1 : 1) + group.length) % group.length;
+    else if (e.key === "ArrowLeft") n = (i + (rtl ? 1 : -1) + group.length) % group.length;
+    else if (e.key === "Home") n = 0;
+    else if (e.key === "End") n = group.length - 1;
+    if (n === null) return;
+    e.preventDefault(); group[n].focus(); group[n].click();
+  });
+
+  /* ---------- modal focus trap ---------- */
+  let modalReturn = null;
+  function openModal(kind, opener) {
+    modalReturn = opener || document.activeElement;
+    $("#modal-title").textContent = t(kind); $("#modal-body").innerHTML = t(kind + "_body");
+    $("#modal").hidden = false; $("#modal-close").focus();
+  }
+  function closeModal() { $("#modal").hidden = true; if (modalReturn && modalReturn.focus) modalReturn.focus(); modalReturn = null; }
+  document.addEventListener("keydown", (e) => {
+    if ($("#modal").hidden) return;
+    if (e.key === "Escape") { e.preventDefault(); closeModal(); return; }
+    if (e.key !== "Tab") return;
+    const f = [...$("#modal").querySelectorAll('button,a[href],input,select,textarea,[tabindex]:not([tabindex="-1"])')].filter(x => !x.hidden && x.offsetParent !== null);
+    if (!f.length) return;
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+
   /* ---------- events ---------- */
   document.addEventListener("click", (e) => {
     const el = e.target.closest("button, .brand");
-    if (!el) { if (e.target.id === "modal") $("#modal").hidden = true; return; }
+    if (!el) { if (e.target.id === "modal") closeModal(); return; }
     if (el.classList.contains("brand")) return showView("home");
     if (el.dataset.view) return showView(el.dataset.view);
     if (el.classList.contains("tab")) return showView(state.view === el.dataset.view ? "home" : el.dataset.view);
-    if (el.dataset.who) { state.who = el.dataset.who; $$(".pill").forEach(p => { const a = p === el; p.classList.toggle("active", a); p.setAttribute("aria-checked", a); }); $("#who-note").textContent = t("note_" + state.who); return; }
+    if (el.dataset.who) { selectRadio($$(".pill"), el); state.who = el.dataset.who; $("#who-note").textContent = t("note_" + state.who); return; }
     if (el.dataset.route) { state.route = state.route === el.dataset.route ? null : el.dataset.route; renderRoutes(); if (state.route) $("#problem").focus({ preventScroll: true }); return; }
-    if (el.dataset.style) { state.style = el.dataset.style; $$(".seg-btn").forEach(b => b.classList.toggle("active", b === el)); return; }
+    if (el.dataset.style) { selectRadio($$(".seg-btn"), el); state.style = el.dataset.style; return; }
     if (el.id === "generate") return generate();
     if (el.dataset.copy && state.current) { const k = el.dataset.copy; return copyText(k === "all" ? fullText(state.current) : state.current[k]); }
     if (el.id === "btn-print") return printItem(state.current);
@@ -266,10 +302,9 @@
       if (el.dataset.req === "print") return printItem({ ...it, auto: false });
       if (el.dataset.req === "del") { if (confirm(t("confirm_del"))) { saveStore(list.filter(x => x.id !== id)); renderRequests(); } return; }
     }
-    if (el.dataset.modal) { $("#modal-title").textContent = t(el.dataset.modal); $("#modal-body").innerHTML = t(el.dataset.modal + "_body"); $("#modal").hidden = false; return; }
-    if (el.id === "modal-close") { $("#modal").hidden = true; return; }
+    if (el.dataset.modal) { openModal(el.dataset.modal, el); return; }
+    if (el.id === "modal-close") { closeModal(); return; }
   });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") $("#modal").hidden = true; });
   $("#lang").addEventListener("change", (e) => { state.lang = e.target.value; try { localStorage.setItem(LKEY, state.lang); } catch {} applyLang(); });
   $("#problem").addEventListener("input", () => { $("#sensitive-warn").hidden = true; });
 

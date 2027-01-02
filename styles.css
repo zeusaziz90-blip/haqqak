@@ -1,7 +1,7 @@
 @font-face{font-family:"Readex Pro";src:url("fonts/readex-pro-arabic.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF;font-display:swap}
 @font-face{font-family:"Readex Pro";src:url("fonts/readex-pro-latin.woff2") format("woff2");unicode-range:U+0000-024F;font-display:swap}
 @font-face{font-family:"Amiri";src:url("fonts/amiri-arabic-400.woff2") format("woff2");font-display:swap}
-:root{--bg:#0b0d0c;--card:#141715;--card2:#181c19;--line:#262b27;--line2:#333a34;--text:#eceee9;--muted:#9aa39b;--gold:#d9b36a;--gold2:#e8c98a;--gold-ink:#1a1508;--danger:#f0a08a;--r:18px}
+:root{--bg:#0b0d0c;--card:#141715;--card2:#181c19;--line:#262b27;--line2:#333a34;--text:#eceee9;--muted:#b3bab2;--gold:#d9b36a;--gold2:#e8c98a;--gold-ink:#1a1508;--danger:#f0a08a;--r:18px}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--text);font-family:"Readex Pro","Noto Sans Arabic","Noto Nastaliq Urdu","Noto Sans Devanagari","Noto Sans Bengali",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.75}
@@ -58,7 +58,7 @@ main{max-width:860px;margin:0 auto;padding:18px 14px 40px}
 textarea,input[type=text],.opt input{width:100%;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;outline:none;resize:vertical}
 textarea{margin-top:14px;min-height:130px}
 textarea:focus,.opt input:focus{border-color:var(--gold)}
-textarea::placeholder{color:#6f776f}
+textarea::placeholder{color:#a8b0a6}
 .privacy-note{color:var(--muted);font-size:12.5px;margin:8px 2px 0}
 .warn{margin-top:10px;border:1px solid #6b3a2c;background:#241512;color:var(--danger);border-radius:12px;padding:10px 14px;font-size:13.5px}
 
@@ -162,3 +162,14 @@ textarea::placeholder{color:#6f776f}
 .meta a:link,.meta a:visited,.channel a:link,.channel a:visited,.guide a:link,.guide a:visited{color:var(--gold)}
 .checks label{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
 .checks input{width:20px;height:20px;flex:none}
+
+/* a11y patch 2027-01-02 */
+:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.lang select:focus-visible,textarea:focus-visible,.opt input:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.skip{position:absolute;inset-inline-start:12px;top:-60px;z-index:70;background:var(--gold);color:var(--gold-ink);padding:10px 16px;border-radius:999px;font-weight:700}
+.skip:focus{top:10px}
+.notgov{text-align:center;color:var(--muted);font-size:13px;margin:-14px auto 18px}
+.foot-brand{font-size:12.5px}
+.modal-box{overscroll-behavior:contain}
+section[id],textarea[id]{scroll-margin-top:90px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
