@@ -39,11 +39,18 @@
   ];
   function hasSensitive(...vals) { const s = vals.join(" "); return SENSITIVE.some(re => re.test(s)); }
 
+  /* ---------- the letter's facts must be in Arabic ---------- */
+  // Product names, company names and links are normal in an Arabic complaint. Two of these words mean a sentence in English or Filipino.
+  const FOREIGN_SENTENCE = /^(i|my|me|we|he|she|they|is|was|are|were|not|did|has|have|had|ang|ng|mga|hindi|ko|ako|sa|ay)$/i;
+  // Urdu shares the script. Arabic never uses the first set; dialect spelling and other keyboards can put the second in Arabic text, so only a high share counts.
+  const URDU_ONLY = "ٹڈڑںےۓ", URDU_LIKELY = "ہۂۃھکگیپچژ";
   function needsArabicFacts(text) {
-    const letters = String(text || "").replace(/[^\p{L}]/gu, "");
-    if (!letters) return false;
-    const arabic = (letters.match(/\p{Script=Arabic}/gu) || []).length;
-    return arabic * 2 < letters.length;
+    const words = text.split(/\s+/).filter(w => /\p{L}/u.test(w));
+    const foreign = words.filter(w => !/\p{Script=Arabic}/u.test(w));
+    if ((words.length - foreign.length) * 4 < words.length) return true;
+    if (foreign.filter(w => FOREIGN_SENTENCE.test(w.replace(/[^\p{L}]/gu, ""))).length > 1) return true;
+    const letters = text.match(/(?=\p{L})\p{Script=Arabic}/gu) || [];
+    return letters.some(c => URDU_ONLY.includes(c)) || letters.filter(c => URDU_LIKELY.includes(c)).length > letters.length * 0.3;
   }
 
   /* ---------- route detection ---------- */
@@ -308,16 +315,16 @@
     const err = $("#form-err"); err.hidden = true;
     const arabicWarn = $("#arabic-warn"); arabicWarn.hidden = true;
     if (!problem.trim() && !state.route) { err.textContent = t("need_problem"); err.hidden = false; $("#problem").focus(); return; }
-    if (problem.trim() && needsArabicFacts(problem)) {
-      arabicWarn.textContent = t("need_arabic"); arabicWarn.hidden = false;
-      arabicWarn.scrollIntoView({ behavior: "smooth", block: "center" });
-      $("#problem").focus();
-      return;
-    }
     const fields = [problem, $("#f-name").value, $("#f-ref").value, $("#f-city").value];
     const warn = $("#sensitive-warn");
     if (hasSensitive(...fields)) { warn.textContent = t("sensitive"); warn.hidden = false; warn.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
     warn.hidden = true;
+    if (needsArabicFacts(problem)) {
+      arabicWarn.textContent = t("need_arabic"); arabicWarn.hidden = false;
+      $("#problem").focus({ preventScroll: true });
+      arabicWarn.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
     let route = state.route, auto = false;
     if (!route || route === "other") { const d = detectRoute(problem); if (d !== "other" || !route) { route = d; auto = true; } }
     const r = routeById(route);
