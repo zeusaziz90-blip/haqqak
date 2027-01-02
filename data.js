@@ -432,7 +432,7 @@ HK.i18nExtra = {
 ar:{
  title:"حقّك — وش صار معك؟", rights_title:"حقوقي", req_title:"طلباتي",
  about:"حقّك خدمة مجانية من Zeusco: تكتب مشكلتك ونرتّب خطاباً رسمياً بالعربية ونرشدك للقناة الرسمية. ما فيه حساب، وما نرسل خطابك لأي جهة.",
- privacy_page:"صفحة الخصوصية", downloads:"التنزيلات",
+ privacy_page:"صفحة الخصوصية", downloads:"التنزيلات", nav:"التنقل",
  need_arabic:"اكتب الوقائع بالعربية. الخطاب الرسمي يُكتب بالعربية، ولا نضع نصاً بلغة أخرى في خانة الوقائع.",
  guides_ar_only:"دليل الحقوق متاح بالعربية. بدّل اللغة إلى العربية لقراءته.",
  skip_rights:"تخطَّ إلى دليل الحقوق", skip_requests:"تخطَّ إلى طلباتك",
@@ -441,7 +441,7 @@ ar:{
 en:{
  title:"Haqqak — What happened to you?", rights_title:"My rights", req_title:"My requests",
  about:"Haqqak is a free service from Zeusco: you describe the problem, and we prepare a formal letter in Arabic and point you to the official channel. There is no account, and we do not send your letter to any authority.",
- privacy_page:"Privacy page", downloads:"Downloads",
+ privacy_page:"Privacy page", downloads:"Downloads", nav:"Navigation",
  need_arabic:"Please write the facts in Arabic. The official letter is in Arabic, and text in another language is not placed in the facts section.",
  guides_ar_only:"The rights guide is available in Arabic. Switch the language to Arabic to read it.",
  skip_rights:"Skip to the rights guide", skip_requests:"Skip to your requests",
@@ -450,7 +450,7 @@ en:{
 ur:{
  title:"حقّک — آپ کے ساتھ کیا ہوا؟", rights_title:"میرے حقوق", req_title:"میری درخواستیں",
  about:"حقّک Zeusco کی مفت خدمت ہے: آپ مسئلہ لکھتے ہیں، ہم عربی میں سرکاری خط تیار کرتے ہیں اور سرکاری چینل بتاتے ہیں۔ کوئی اکاؤنٹ نہیں، اور ہم آپ کا خط کسی ادارے کو نہیں بھیجتے۔",
- privacy_page:"رازداری کا صفحہ", downloads:"ڈاؤن لوڈز",
+ privacy_page:"رازداری کا صفحہ", downloads:"ڈاؤن لوڈز", nav:"نیویگیشن",
  need_arabic:"براہ کرم واقعات عربی میں لکھیں۔ سرکاری خط عربی میں ہوتا ہے، اور کسی اور زبان کا متن واقعات والے حصے میں نہیں رکھا جاتا۔",
  guides_ar_only:"حقوق کی رہنمائی عربی میں دستیاب ہے۔ پڑھنے کے لیے زبان عربی کر لیں۔",
  skip_rights:"حقوق کی رہنمائی پر جائیں", skip_requests:"اپنی درخواستوں پر جائیں",
@@ -459,7 +459,7 @@ ur:{
 hi:{
  title:"हक़्क़क — आपके साथ क्या हुआ?", rights_title:"मेरे अधिकार", req_title:"मेरे अनुरोध",
  about:"हक़्क़क Zeusco की मुफ़्त सेवा है: आप समस्या लिखते हैं, हम अरबी में औपचारिक पत्र तैयार करते हैं और आधिकारिक चैनल बताते हैं। कोई खाता नहीं है, और हम आपका पत्र किसी विभाग को नहीं भेजते।",
- privacy_page:"गोपनीयता पृष्ठ", downloads:"डाउनलोड",
+ privacy_page:"गोपनीयता पृष्ठ", downloads:"डाउनलोड", nav:"नेविगेशन",
  need_arabic:"कृपया तथ्य अरबी में लिखें। आधिकारिक पत्र अरबी में होता है, और किसी अन्य भाषा का पाठ तथ्यों वाले भाग में नहीं रखा जाता।",
  guides_ar_only:"अधिकार मार्गदर्शिका अरबी में उपलब्ध है। पढ़ने के लिए भाषा अरबी करें।",
  skip_rights:"अधिकार मार्गदर्शिका पर जाएँ", skip_requests:"अपने अनुरोधों पर जाएँ",
@@ -468,7 +468,7 @@ hi:{
 bn:{
  title:"হাক্কাক — আপনার সাথে কী হয়েছে?", rights_title:"আমার অধিকার", req_title:"আমার অনুরোধ",
  about:"হাক্কাক Zeusco-এর বিনামূল্যের সেবা: আপনি সমস্যা লেখেন, আমরা আরবিতে আনুষ্ঠানিক চিঠি তৈরি করি এবং সরকারি চ্যানেল দেখাই। কোনো অ্যাকাউন্ট নেই, এবং আমরা আপনার চিঠি কোনো কর্তৃপক্ষে পাঠাই না।",
- privacy_page:"গোপনীয়তার পাতা", downloads:"ডাউনলোড",
+ privacy_page:"গোপনীয়তার পাতা", downloads:"ডাউনলোড", nav:"নেভিগেশন",
  need_arabic:"অনুগ্রহ করে ঘটনা আরবিতে লিখুন। সরকারি চিঠি আরবিতে হয়, এবং অন্য ভাষার লেখা ঘটনার অংশে রাখা হয় না।",
  guides_ar_only:"অধিকার নির্দেশিকা আরবিতে পাওয়া যায়। পড়তে ভাষা আরবি করুন।",
  skip_rights:"অধিকার নির্দেশিকায় যান", skip_requests:"আপনার অনুরোধে যান",
@@ -477,7 +477,7 @@ bn:{
 tl:{
  title:"Haqqak — Ano ang nangyari sa iyo?", rights_title:"Mga karapatan ko", req_title:"Mga kahilingan ko",
  about:"Ang Haqqak ay libreng serbisyo mula sa Zeusco: ilalarawan mo ang problema, ihahanda namin ang pormal na liham sa Arabic, at ituturo ang opisyal na channel. Walang account, at hindi namin ipinapadala ang liham mo sa anumang ahensya.",
- privacy_page:"Pahina ng privacy", downloads:"Mga download",
+ privacy_page:"Pahina ng privacy", downloads:"Mga download", nav:"Navigation",
  need_arabic:"Isulat ang mga katotohanan sa Arabic. Nasa Arabic ang opisyal na liham, at hindi inilalagay sa bahagi ng mga katotohanan ang teksto sa ibang wika.",
  guides_ar_only:"Available sa Arabic ang gabay sa mga karapatan. Palitan ang wika sa Arabic para basahin ito.",
  skip_rights:"Lumaktaw sa gabay sa mga karapatan", skip_requests:"Lumaktaw sa mga kahilingan mo",

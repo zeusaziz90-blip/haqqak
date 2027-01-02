@@ -146,68 +146,45 @@
     return s;
   }
 
+  /* ---------- one H1 per view, and the skip link follows it ---------- */
+  const VIEW_HEADING = { home: "#t-hero", rights: "#rights-heading", requests: "#t-req-title" };
   function setHeading(el, tag) {
-    if (!el || el.tagName === tag) return el;
+    if (el.tagName === tag) return;
     const next = document.createElement(tag);
     for (const attr of el.attributes) next.setAttribute(attr.name, attr.value);
-    next.className = el.className;
-    next.innerHTML = el.innerHTML;
+    next.append(...el.childNodes);
     el.replaceWith(next);
-    return next;
   }
-
-  function syncHeadings() {
-    const home = $("#t-hero");
-    const rights = $("#rights-heading");
-    const req = $("#t-req-title");
-    if (state.view === "home") {
-      setHeading(home, "H1");
-      setHeading(rights, "H2");
-      setHeading(req, "H2");
-    } else if (state.view === "rights") {
-      setHeading(home, "H2");
-      setHeading($("#rights-heading"), "H1");
-      setHeading($("#t-req-title"), "H2");
-    } else {
-      setHeading(home, "H2");
-      setHeading($("#rights-heading"), "H2");
-      setHeading($("#t-req-title"), "H1");
-    }
-  }
-
-  function syncSkip() {
+  function syncView() {
+    for (const [view, sel] of Object.entries(VIEW_HEADING)) setHeading($(sel), view === state.view ? "H1" : "H2");
     const skip = $("#t-skip");
-    if (state.view === "rights") { skip.href = "#rights-heading"; skip.textContent = t("skip_rights"); }
-    else if (state.view === "requests") { skip.href = "#t-req-title"; skip.textContent = t("skip_requests"); }
-    else { skip.href = "#problem"; skip.textContent = t("skip"); }
+    skip.setAttribute("href", VIEW_HEADING[state.view]);
+    skip.textContent = t(state.view === "home" ? "skip" : "skip_" + state.view);
   }
 
-  function markArabicBits() {
-    const ar = state.lang === "ar" ? null : "ar";
-    ["#t-app", ".foot-brand b", "#out-letter", "#out-summary"].forEach(sel => {
-      const el = $(sel); if (el) { if (ar) el.setAttribute("lang", "ar"); else el.setAttribute("lang", "ar"); }
-    });
-    $$("#routes small").forEach(el => { if (state.lang === "ar") el.removeAttribute("lang"); else el.setAttribute("lang", "ar"); });
-    $$(".letter, .summary").forEach(el => el.setAttribute("lang", "ar"));
-  }
+  // Marks the Arabic inside a translated label such as "Resident · مقيم" so screen readers switch voice.
+  const markArabic = (s) => state.lang === "ar" || state.lang === "ur" ? esc(s) : esc(s).replace(/[\u0600-\u06FF]+/g, '<span lang="ar">$&</span>');
 
   /* ---------- rendering ---------- */
   function applyLang() {
     const L = HK.langs.find(l => l.code === state.lang) || HK.langs[0];
     document.documentElement.lang = L.code; document.documentElement.dir = L.dir;
     document.title = t("title");
-    const map = { "t-tag": "tag", "t-rights": "rights", "t-requests": "requests", "t-who": "who", "who-resident": "resident", "who-visitor": "visitor", "who-citizen": "citizen",
+    const map = { "t-tag": "tag", "t-rights": "rights", "t-requests": "requests", "t-who": "who",
       "t-hero": "hero", "t-lead": "lead", "t-notgov": "notgov", "t-about": "about", "t-routes": "routes", "t-routes-hint": "routes_hint", "t-problem-label": "problem_label", "t-privacy-note": "privacy_note",
       "t-style": "style", "style-formal": "formal", "style-brief": "brief", "t-name": "name", "t-ref": "ref", "t-city": "city", "t-generate": "generate",
       "t-rights-title": "rights_title", "t-rights-lead": "rights_lead", "t-req-title": "req_title", "t-req-lead": "req_lead", "t-foot1": "foot1", "t-foot2": "foot2", "t-terms": "terms", "t-privacy": "privacy",
       "t-privacy-page": "privacy_page", "t-downloads": "downloads" };
     for (const [id, k] of Object.entries(map)) { const el = document.getElementById(id); if (el) el.textContent = t(k); }
+    for (const who of ["resident", "visitor", "citizen"]) $("#who-" + who).innerHTML = markArabic(t(who));
     $("#problem").placeholder = t("placeholder");
     $("#who-note").textContent = t("note_" + state.who);
+    $(".tabs").setAttribute("aria-label", t("nav"));
     $("#guide-tabs").setAttribute("aria-label", t("guide_tabs"));
+    $("#modal-close").setAttribute("aria-label", t("close"));
     renderRoutes(); renderGuides(); renderRequests();
     if (state.current) renderResult(state.current);
-    syncSkip(); syncHeadings(); markArabicBits();
+    syncView();
   }
 
   // The cards are in index.html in Arabic. Only their text and selected state change here.
@@ -225,7 +202,7 @@
 
   function channelHtml(r) {
     const c = r.channel;
-    let h = '<div class="v" lang="ar">' + esc(c.name) + '</div>';
+    let h = '<div class="v">' + esc(c.name) + '</div>';
     if (c.url) h += '<div><a href="' + esc(c.url) + '" target="_blank" rel="noopener">' + esc(c.url.replace(/^https?:\/\//, "")) + '</a></div>';
     if (c.phone) h += '<div>' + esc(c.phoneLabel) + ': <a href="tel:' + esc(c.phone) + '" dir="ltr">' + esc(c.phone) + '</a></div>';
     if (c.extra) h += '<div>' + esc(c.extra.label) + ': <a href="tel:' + esc(c.extra.phone) + '" dir="ltr">' + esc(c.extra.phone) + '</a> · <a href="' + esc(c.extra.url) + '" target="_blank" rel="noopener">' + esc(c.extra.url.replace(/^https?:\/\//, "")) + '</a></div>';
@@ -242,39 +219,32 @@
       '<div class="block"><h3><span class="n">2</span>' + esc(t("summary")) + '<button class="mini" data-copy="summary">' + esc(t("copy")) + '</button></h3><div class="summary" id="out-summary" lang="ar" dir="rtl">' + esc(item.summary) + '</div></div>' +
       '<div class="block"><h3><span class="n">3</span>' + esc(t("attach")) + '</h3><ul class="checks" lang="ar">' + r.attach.map(a => '<li><label><input type="checkbox"><span>' + esc(a) + '</span></label></li>').join("") + '</ul></div>' +
       '<div class="block"><h3><span class="n">4</span>' + esc(t("deadline")) + '</h3><div class="meta"><div class="v" style="font-weight:400" lang="ar">' + esc(r.deadline) + '</div></div>' +
-        '<h3 style="margin-top:14px"><span class="n">5</span>' + esc(t("channel")) + '</h3><div class="meta">' + channelHtml(r) + '</div>' +
+        '<h3 style="margin-top:14px"><span class="n">5</span>' + esc(t("channel")) + '</h3><div class="meta" lang="ar">' + channelHtml(r) + '</div>' +
         '<h3 style="margin-top:14px">' + esc(t("steps")) + '</h3><ol class="checks" lang="ar" style="padding-inline-start:20px;list-style:decimal">' + r.steps.map(s => '<li style="display:list-item">' + esc(s) + '</li>').join("") + '</ol></div>' +
       '<div class="actions"><button class="btn primary" data-copy="all">' + esc(t("copyall")) + '</button><button class="btn" id="btn-print">' + esc(t("print")) + '</button><button class="btn" id="btn-save">' + esc(t("save")) + '</button></div>';
     box.hidden = false;
   }
 
   function renderGuides() {
-    const tabs = $("#guide-tabs");
+    // Updated in place: replacing the buttons would drop keyboard focus mid-navigation.
+    $$("#guide-tabs [data-guide]").forEach(el => {
+      const on = el.dataset.guide === state.guide;
+      el.classList.toggle("active", on); el.setAttribute("aria-selected", on); el.tabIndex = on ? 0 : -1;
+      el.textContent = guideChrome(el.dataset.guide).name;
+    });
     const fallback = $("#guide-fallback");
     const panel = $("#guide");
-    tabs.innerHTML = HK.guides.map(g => {
-      const name = guideChrome(g.id).name || g.name;
-      const selected = state.guide === g.id;
-      return '<button class="gtab' + (selected ? " active" : "") + '" role="tab" id="gtab-' + g.id + '" data-guide="' + g.id + '" aria-selected="' + selected + '" aria-controls="guide" tabindex="' + (selected ? "0" : "-1") + '">' + esc(name) + '</button>';
-    }).join("");
-    const base = HK.guides.find(x => x.id === state.guide);
-    const chrome = guideChrome(base.id);
-    panel.setAttribute("aria-labelledby", "gtab-" + base.id);
-    if (!guideBodyTranslated(base.id)) {
-      panel.hidden = true;
-      fallback.hidden = false;
-      fallback.textContent = t("guides_ar_only");
-      return;
-    }
-    panel.hidden = false;
-    fallback.hidden = true;
-    const g = state.lang === "ar" ? base : { ...base, ...chrome };
-    const bodyLang = state.lang === "ar" ? "" : (state.lang === "en" ? "" : ' lang="ar"');
-    panel.innerHTML = '<h2' + bodyLang + '>' + esc(g.name) + '</h2><p class="sub"' + bodyLang + '>' + esc(g.sub) + '</p>' +
-      '<h3>' + esc(t("evidence")) + '</h3><ul' + bodyLang + '>' + g.evidence.map(e => '<li>' + esc(e) + '</li>').join("") + '</ul>' +
-      '<h3>' + esc(t("gsteps")) + '</h3><ol' + bodyLang + '>' + g.steps.map(s => '<li><span>' + esc(s) + '</span></li>').join("") + '</ol>' +
-      '<div class="note"' + bodyLang + '>' + esc(g.note) + '</div>' +
-      '<div class="channel"' + bodyLang + '>' + esc(g.channel) + '</div>' +
+    const translated = guideBodyTranslated(state.guide);
+    panel.setAttribute("aria-labelledby", "gtab-" + state.guide);
+    panel.hidden = !translated;
+    fallback.hidden = translated;
+    if (!translated) { fallback.textContent = t("guides_ar_only"); return; }
+    const g = { ...HK.guides.find(x => x.id === state.guide), ...guideChrome(state.guide) };
+    panel.innerHTML = '<h2>' + esc(g.name) + '</h2><p class="sub">' + esc(g.sub) + '</p>' +
+      '<h3>' + esc(t("evidence")) + '</h3><ul>' + g.evidence.map(e => '<li>' + esc(e) + '</li>').join("") + '</ul>' +
+      '<h3>' + esc(t("gsteps")) + '</h3><ol>' + g.steps.map(s => '<li><span>' + esc(s) + '</span></li>').join("") + '</ol>' +
+      '<div class="note">' + esc(g.note) + '</div>' +
+      '<div class="channel">' + esc(g.channel) + '</div>' +
       '<div class="channel-actions"><a class="btn" href="' + esc(g.url) + '" target="_blank" rel="noopener">' + esc(t("open_channel")) + '</a><a class="btn" href="tel:' + esc(g.phone) + '" dir="ltr">📞 ' + esc(g.phone) + '</a></div>';
   }
 
@@ -288,8 +258,8 @@
     }
     box.innerHTML = list.map(it => {
       const d = new Date(it.created);
-      return '<div class="req" data-id="' + esc(it.id) + '"><div class="req-head"><b lang="ar">' + esc(HK.routeNames[it.route].ar) + (state.lang !== "ar" ? ' · ' + esc(rname(it.route)) : "") + '</b><time>' + esc(d.toLocaleString(state.lang === "ar" ? "ar-SA" : state.lang)) + '</time></div>' +
-        '<div class="req-desc">' + esc(it.problem) + '</div>' +
+      return '<div class="req" data-id="' + esc(it.id) + '"><div class="req-head"><b><span lang="ar">' + esc(HK.routeNames[it.route].ar) + '</span>' + (state.lang !== "ar" ? ' · ' + esc(rname(it.route)) : "") + '</b><time>' + esc(d.toLocaleString(state.lang === "ar" ? "ar-SA" : state.lang)) + '</time></div>' +
+        '<div class="req-desc"' + (needsArabicFacts(it.problem) ? "" : ' lang="ar"') + '>' + esc(it.problem) + '</div>' +
         '<div class="actions"><button class="btn" data-req="open">' + esc(t("open")) + '</button><button class="btn" data-req="copy">' + esc(t("copy")) + '</button><button class="btn" data-req="print">' + esc(t("print")) + '</button><button class="btn danger" data-req="del">' + esc(t("del")) + '</button></div>' +
         '<div class="letter" lang="ar" hidden>' + esc(it.letter) + '</div></div>';
     }).join("");
@@ -305,8 +275,7 @@
     $("#tab-rights").setAttribute("aria-pressed", v === "rights" ? "true" : "false");
     $("#tab-requests").setAttribute("aria-pressed", v === "requests" ? "true" : "false");
     if (v === "requests") renderRequests();
-    syncHeadings();
-    syncSkip();
+    syncView();
     window.scrollTo({ top: 0 });
   }
 
@@ -422,18 +391,9 @@
   });
   $("#lang").addEventListener("change", (e) => { state.lang = e.target.value; try { localStorage.setItem(LKEY, state.lang); } catch {} applyLang(); });
   $("#problem").addEventListener("input", () => { $("#sensitive-warn").hidden = true; $("#arabic-warn").hidden = true; });
-  $("#t-skip").addEventListener("click", (e) => {
-    const id = ($("#t-skip").getAttribute("href") || "").slice(1);
-    const target = document.getElementById(id);
-    if (!target) return;
-    e.preventDefault();
-    if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
-    target.focus({ preventScroll: false });
-    target.scrollIntoView({ block: "start" });
-  });
 
   /* ---------- init ---------- */
-  $("#lang").innerHTML = HK.langs.map(l => '<option value="' + l.code + '">' + l.name + '</option>').join("");
+  $("#lang").innerHTML = HK.langs.map(l => '<option value="' + l.code + '" lang="' + l.code + '">' + l.name + '</option>').join("");
   try { const s = localStorage.getItem(LKEY); if (s && HK.i18n[s]) state.lang = s; } catch {}
   $("#lang").value = state.lang;
   applyLang();

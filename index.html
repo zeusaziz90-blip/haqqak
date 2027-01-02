@@ -73,7 +73,7 @@ try {
 </script>
 </head>
 <body>
-<a class="skip" href="#problem" id="t-skip">تخطَّ إلى كتابة مشكلتك</a>
+<a class="skip" href="#t-hero" id="t-skip">تخطَّ إلى كتابة مشكلتك</a>
 <header class="top">
   <div class="brand">
     <span class="logo" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M32 10v44M14 20h36M14 20 6 38h16zM50 20l-8 18h16zM24 54h16" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
@@ -104,7 +104,7 @@ try {
   </div>
   <p class="who-note" id="who-note">حقّك للمقيم والزائر والمواطن — مجاناً، وخطاب رسمي بالعربية.</p>
 
-  <h1 class="hero" id="t-hero">وش صار معك؟</h1>
+  <h1 class="hero" id="t-hero" tabindex="-1">وش صار معك؟</h1>
   <p class="lead" id="t-lead">اكتبها بجملة وحدة بلهجتك. نرتّب لك خطاباً رسمياً وملخصاً للجهة الصحيحة، مع المرفقات ومهلة التصعيد وقناتها الرسمية. مجاناً.</p>
   <p class="notgov" id="t-notgov">خدمة خاصة مجانية، ليست جهة حكومية.</p>
   <p class="about" id="t-about">حقّك خدمة مجانية من Zeusco: تكتب مشكلتك ونرتّب خطاباً رسمياً بالعربية ونرشدك للقناة الرسمية. ما فيه حساب، وما نرسل خطابك لأي جهة.</p>
@@ -116,7 +116,7 @@ try {
         <span id="t-routes-hint">اختر مسارك أو اكتب مشكلتك ونحدد الجهة عنك</span>
       </div>
       <div class="routes" id="routes">
-        <button class="route big" data-route="salary" aria-pressed="false"><b>راتب وتأخير أجور</b><span class="chips"><span class="chip">قوى</span><span class="chip">مدد — حماية الأجور</span></span></button>
+        <button class="route big" data-route="salary" aria-pressed="false"><b>راتب وتأخير أجور</b><span class="chips" lang="ar"><span class="chip">قوى</span><span class="chip">مدد — حماية الأجور</span></span></button>
         <button class="route" data-route="transfer" aria-pressed="false"><b>نقل كفالة وخروج نهائي</b></button>
         <button class="route" data-route="housing" aria-pressed="false"><b>سكن وإيجار</b></button>
         <button class="route" data-route="store" aria-pressed="false"><b>متجر إلكتروني</b></button>
@@ -164,10 +164,10 @@ try {
 
 <!-- RIGHTS -->
 <section id="view-rights" class="view" hidden>
-  <h2 class="hero small" id="rights-heading"><span class="gold-ico" aria-hidden="true">⚖</span> <span id="t-rights-title">حقوقي</span></h2>
+  <h2 class="hero small" id="rights-heading" tabindex="-1"><span class="gold-ico" aria-hidden="true">⚖</span> <span id="t-rights-title">حقوقي</span></h2>
   <p class="lead" id="t-rights-lead">اعرف حقك وخطواتك قبل ما تكتب خطابك: وش تجهّز، وين تقدّم، ووش المواعيد اللي تنتبه لها.</p>
   <div class="guide-tabs" id="guide-tabs" role="tablist" aria-label="أدلة الحقوق">
-    <button class="gtab active" role="tab" id="gtab-work" data-guide="work" aria-selected="true" aria-controls="guide">عمل</button>
+    <button class="gtab active" role="tab" id="gtab-work" data-guide="work" aria-selected="true" aria-controls="guide" tabindex="0">عمل</button>
     <button class="gtab" role="tab" id="gtab-consumer" data-guide="consumer" aria-selected="false" aria-controls="guide" tabindex="-1">مستهلك</button>
     <button class="gtab" role="tab" id="gtab-gov" data-guide="gov" aria-selected="false" aria-controls="guide" tabindex="-1">حكومي</button>
     <button class="gtab" role="tab" id="gtab-residency" data-guide="residency" aria-selected="false" aria-controls="guide" tabindex="-1">إقامة</button>
@@ -178,7 +178,7 @@ try {
 
 <!-- REQUESTS -->
 <section id="view-requests" class="view" hidden>
-  <h2 class="hero small" id="t-req-title">طلباتي</h2>
+  <h2 class="hero small" id="t-req-title" tabindex="-1">طلباتي</h2>
   <p class="lead" id="t-req-lead">خطاباتك المحفوظة، جاهزة للنسخ والتقديم متى احتجتها.</p>
   <div id="req-list"></div>
 </section>
@@ -186,7 +186,7 @@ try {
 <footer class="foot">
   <p id="t-foot1">حقّك خدمة خاصة مجانية للصياغة والإرشاد، ليست جهة حكومية ولا تمثل أي جهة. يجهّز الخطاب ويرشدك، والتقديم والقرار لدى الجهة المختصة ومن حسابك أنت. لا نطلب كلمة مرور نفاذ ولا رمز تحقق أبداً — ومن يطلبها منك فهو محتال.</p>
   <p id="t-foot2">هذا إرشاد عام وليس استشارة قانونية. تحقق دائماً من الموقع الرسمي للجهة، فالمواعيد مهمة.</p>
-  <p class="foot-brand" dir="rtl"><b lang="ar">حقّك</b> by Zeusco — نوفر حلول سهلة الوصول</p>
+  <p class="foot-brand" lang="ar" dir="rtl"><b>حقّك</b> by Zeusco — نوفر حلول سهلة الوصول</p>
   <p class="foot-links"><button class="link" data-modal="terms" id="t-terms">الشروط والأحكام</button> · <button class="link" data-modal="privacy" id="t-privacy">سياسة الخصوصية</button> · <a class="link" href="/privacy.html" id="t-privacy-page">صفحة الخصوصية</a> · <a class="link" href="/downloads/" id="t-downloads">التنزيلات</a></p>
 </footer>
 </main>
