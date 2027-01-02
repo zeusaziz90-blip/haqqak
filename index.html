@@ -25,16 +25,13 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0d0c'/%3E%3Cpath d='M32 12v40M16 22h32M16 22l-7 16h14zM48 22l-7 16h14z' stroke='%23d9b36a' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/readex-pro-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <script>
-(function(){
-  try {
-    var lang = localStorage.getItem("haqqak_muse_lang") || "ar";
-    var rtl = { ar: 1, ur: 1 };
-    if ({ ar:1, en:1, ur:1, hi:1, bn:1, tl:1 }[lang]) {
-      document.documentElement.lang = lang;
-      document.documentElement.dir = rtl[lang] ? "rtl" : "ltr";
-    }
-  } catch (e) {}
-})();
+// app.js swaps in a saved language before DOMContentLoaded. Hold the text until then, or the Arabic shows first and the page jumps.
+try {
+  if (/^(en|ur|hi|bn|tl)$/.test(localStorage.getItem("haqqak_muse_lang"))) {
+    document.documentElement.classList.add("lang-pending");
+    document.addEventListener("DOMContentLoaded", function () { document.documentElement.classList.remove("lang-pending"); });
+  }
+} catch (e) {}
 </script>
 <link rel="stylesheet" href="styles.css">
 <script type="application/ld+json">
@@ -113,7 +110,31 @@
   <p class="about" id="t-about">حقّك خدمة مجانية من Zeusco: تكتب مشكلتك ونرتّب خطاباً رسمياً بالعربية ونرشدك للقناة الرسمية. ما فيه حساب، وما نرسل خطابك لأي جهة.</p>
 
   <div class="home-flow">
-    <div class="compose" id="compose">
+    <div class="routes-block">
+      <div class="section-head">
+        <h2 id="t-routes">المسارات الأكثر طلباً</h2>
+        <span id="t-routes-hint">اختر مسارك أو اكتب مشكلتك ونحدد الجهة عنك</span>
+      </div>
+      <div class="routes" id="routes">
+        <button class="route big" data-route="salary" aria-pressed="false"><b>راتب وتأخير أجور</b><span class="chips"><span class="chip">قوى</span><span class="chip">مدد — حماية الأجور</span></span></button>
+        <button class="route" data-route="transfer" aria-pressed="false"><b>نقل كفالة وخروج نهائي</b></button>
+        <button class="route" data-route="housing" aria-pressed="false"><b>سكن وإيجار</b></button>
+        <button class="route" data-route="store" aria-pressed="false"><b>متجر إلكتروني</b></button>
+        <button class="route" data-route="bank" aria-pressed="false"><b>بنك وتحويل</b></button>
+        <button class="route" data-route="telecom" aria-pressed="false"><b>اتصالات</b></button>
+        <button class="route" data-route="electricity" aria-pressed="false"><b>كهرباء</b></button>
+        <button class="route" data-route="water" aria-pressed="false"><b>مياه</b></button>
+        <button class="route" data-route="absher" aria-pressed="false"><b>أبشر</b></button>
+        <button class="route" data-route="health" aria-pressed="false"><b>صحة</b></button>
+        <button class="route" data-route="najiz" aria-pressed="false"><b>ناجز</b></button>
+        <button class="route" data-route="musaned" aria-pressed="false"><b>مساند</b></button>
+        <button class="route" data-route="insurance" aria-pressed="false"><b>تأمين</b></button>
+        <button class="route" data-route="najm" aria-pressed="false"><b>نجم — حوادث</b></button>
+        <button class="route auto" data-route="other" aria-pressed="false"><b>موضوعك غيرها؟ كل الجهات</b><small>تحت، أو اكتب بس ونحددها لك.</small></button>
+      </div>
+    </div>
+
+    <div class="compose">
       <label class="sr" for="problem" id="t-problem-label">اكتب مشكلتك</label>
       <textarea name="problem" id="problem" rows="5" maxlength="1200" placeholder="مثال: راتبي ما نزل، أو المؤجر ما رجع التأمين، أو حوالة ما وصلت..."></textarea>
       <div class="warn" id="sensitive-warn" hidden></div>
@@ -135,52 +156,8 @@
 
       <button class="cta" id="generate"><span id="t-generate">اكتب لي الخطاب — مجاناً</span></button>
       <p class="err" id="form-err" role="alert" aria-live="polite" hidden></p>
-      <p class="example-toggle"><button type="button" class="link" id="see-example" aria-expanded="false" aria-controls="example-box"><span id="t-example">عرض مثال توضيحي</span></button></p>
-      <aside class="example" id="example-box" hidden>
-        <p class="example-label" id="t-example-note">هذا مثال توضيحي فقط، وليس خطابك. الوقائع هنا للعرض.</p>
-        <div class="letter" id="example-letter" lang="ar" dir="rtl">التاريخ: مثال
-سعادة مدير مكتب العمل / إدارة التسوية الودية للخلافات العمالية المحترم،
-
-الموضوع: مطالبة بصرف الأجور المتأخرة وتسوية الخلاف العمالي
-
-السلام عليكم ورحمة الله وبركاته، وبعد:
-
-أتقدم إلى سعادتكم بصفتي مقيماً في المملكة العربية السعودية بهذا الخطاب، راجياً التكرم بالاطلاع على الموضوع التالي:
-
-أولاً — الوقائع:
-راتبي ما نزل من ثلاث شهور.
-
-ثانياً — الطلب:
-آمل من سعادتكم التكرم بالنظر في مطالبتي، وإلزام جهة العمل بصرف الأجور والمستحقات المتأخرة كاملة، واتخاذ ما يلزم وفق الأنظمة.
-
-هذا مثال توضيحي فقط.</div>
-      </aside>
 
       <section id="result" class="result" hidden aria-live="polite"></section>
-    </div>
-
-    <div class="routes-block">
-      <div class="section-head">
-        <h2 id="t-routes">المسارات الأكثر طلباً</h2>
-        <span id="t-routes-hint">اختر مسارك أو اكتب مشكلتك ونحدد الجهة عنك</span>
-      </div>
-      <div class="routes" id="routes">
-        <button class="route big" data-route="salary" aria-pressed="false"><b>راتب وتأخير أجور</b><small class="route-alt-slot" aria-hidden="true">&nbsp;</small><span class="chips"><span class="chip">قوى</span><span class="chip">مدد — حماية الأجور</span></span></button>
-        <button class="route" data-route="transfer" aria-pressed="false"><b>نقل كفالة وخروج نهائي</b><small class="route-alt-slot" aria-hidden="true">&nbsp;</small></button>
-        <button class="route" data-route="housing" aria-pressed="false"><b>سكن وإيجار</b><small class="route-alt-slot" aria-hidden="true">&nbsp;</small></button>
-        <button class="route" data-route="store" aria-pressed="false"><b>متجر إلكتروني</b><small class="route-alt-slot" aria-hidden="true">&nbsp;</small></button>
-        <button class="route" data-route="bank" aria-pressed="false"><b>بنك وتحويل</b><small class="route-alt-slot" aria-hidden="true">&nbsp;</small></button>
-        <button class="route" data-route="telecom" aria-pressed="false"><b>اتصالات</b><small class="route-alt-slot" aria-hidden="true">&nbsp;</small></button>
-        <button class="route" data-route="electricity" aria-pressed="false"><b>كهرباء</b><small class="route-alt-slot" aria-hidden="true">&nbsp;</small></button>
-        <button class="route" data-route="water" aria-pressed="false"><b>مياه</b><small class="route-alt-slot" aria-hidden="true">&nbsp;</small></button>
-        <button class="route" data-route="absher" aria-pressed="false"><b>أبشر</b><small class="route-alt-slot" aria-hidden="true">&nbsp;</small></button>
-        <button class="route" data-route="health" aria-pressed="false"><b>صحة</b><small class="route-alt-slot" aria-hidden="true">&nbsp;</small></button>
-        <button class="route" data-route="najiz" aria-pressed="false"><b>ناجز</b><small class="route-alt-slot" aria-hidden="true">&nbsp;</small></button>
-        <button class="route" data-route="musaned" aria-pressed="false"><b>مساند</b><small class="route-alt-slot" aria-hidden="true">&nbsp;</small></button>
-        <button class="route" data-route="insurance" aria-pressed="false"><b>تأمين</b><small class="route-alt-slot" aria-hidden="true">&nbsp;</small></button>
-        <button class="route" data-route="najm" aria-pressed="false"><b>نجم — حوادث</b><small class="route-alt-slot" aria-hidden="true">&nbsp;</small></button>
-        <button class="route auto" data-route="other" aria-pressed="false"><b>موضوعك غيرها؟ كل الجهات</b><small>تحت، أو اكتب بس ونحددها لك.</small></button>
-      </div>
     </div>
   </div>
 </section>
@@ -223,25 +200,6 @@
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-<script>
-(function(){
-  var lang = document.documentElement.lang || "ar";
-  if (lang === "ar") return;
-  var S = {
-    en:{tag:"Completely free — you pay nothing, and you submit from your own account",rights:"My rights",requests:"My requests",who:"Who are you?",resident:"Resident · مقيم",visitor:"Visitor · زائر",citizen:"Citizen · مواطن",hero:"What happened to you?",lead:"Write it in one sentence, in your own words. We prepare a formal letter and a short summary for the right authority, plus your attachments checklist, the escalation deadline and the official channel. Free.",notgov:"A private, free service — not a government body.",about:"Haqqak is a free service from Zeusco: you describe the problem, and we prepare a formal letter in Arabic and point you to the official channel. There is no account, and we do not send your letter to any authority.",note:"Haqqak is for residents, visitors and citizens — free, with a formal complaint letter in Arabic.",skip:"Skip to describing your problem",routes:"Most requested routes",hint:"Pick your route, or just describe the problem and we find the authority"},
-    ur:{tag:"مکمل مفت — آپ کو کچھ نہیں دینا، اور جمع آپ خود اپنے اکاؤنٹ سے کریں گے",rights:"میرے حقوق",requests:"میری درخواستیں",who:"آپ کون ہیں؟",resident:"مقیم · Resident",visitor:"زائر · Visitor",citizen:"شہری · Citizen",hero:"آپ کے ساتھ کیا ہوا؟",lead:"اپنی زبان میں ایک جملے میں لکھیں۔ ہم مفت میں صحیح ادارے کے لیے سرکاری خط اور فارم کے لیے مختصر خلاصہ تیار کرتے ہیں، ساتھ میں دستاویزات کی فہرست، مدت اور سرکاری چینل۔ نہ لمبے فارم، نہ کوئی فیس۔",notgov:"ایک نجی مفت خدمت — سرکاری ادارہ نہیں۔",about:"حقّک Zeusco کی مفت خدمت ہے: آپ مسئلہ لکھتے ہیں، ہم عربی میں سرکاری خط تیار کرتے ہیں اور سرکاری چینل بتاتے ہیں۔ کوئی اکاؤنٹ نہیں، اور ہم آپ کا خط کسی ادارے کو نہیں بھیجتے۔",note:"حقّک مقیم، زائر اور شہری سب کے لیے — مفت، عربی میں سرکاری خط کے ساتھ۔",skip:"اپنا مسئلہ لکھنے پر جائیں",routes:"سب سے زیادہ طلب کیے گئے راستے",hint:"اپنا راستہ چنیں، یا مسئلہ لکھیں اور ہم ادارہ بتائیں گے"},
-    hi:{tag:"पूरी तरह मुफ़्त — आपको कुछ नहीं देना, और जमा आप अपने खाते से खुद करेंगे",rights:"मेरे अधिकार",requests:"मेरे अनुरोध",who:"आप कौन हैं?",resident:"निवासी · Resident",visitor:"आगंतुक · Visitor",citizen:"नागरिक · Citizen",hero:"आपके साथ क्या हुआ?",lead:"अपनी भाषा में एक वाक्य में लिखें। हम मुफ़्त में सही विभाग के लिए औपचारिक पत्र और फ़ॉर्म के लिए छोटा सारांश तैयार करते हैं, साथ में दस्तावेज़ों की सूची, समय-सीमा और आधिकारिक चैनल। न लंबे फ़ॉर्म, न कोई शुल्क।",notgov:"एक निजी मुफ़्त सेवा — सरकारी संस्था नहीं।",about:"हक़्क़क Zeusco की मुफ़्त सेवा है: आप समस्या लिखते हैं, हम अरबी में औपचारिक पत्र तैयार करते हैं और आधिकारिक चैनल बताते हैं। कोई खाता नहीं है, और हम आपका पत्र किसी विभाग को नहीं भेजते।",note:"हक़्क़क निवासियों, आगंतुकों और नागरिकों के लिए — मुफ़्त, अरबी में औपचारिक पत्र के साथ।",skip:"अपनी समस्या लिखने पर जाएँ",routes:"सबसे ज़्यादा मांगे गए रास्ते",hint:"अपना रास्ता चुनें, या समस्या लिखें और हम विभाग बताएंगे"},
-    bn:{tag:"সম্পূর্ণ বিনামূল্যে — আপনাকে কিছু দিতে হবে না, জমা দেবেন আপনি নিজেই আপনার অ্যাকাউন্ট থেকে",rights:"আমার অধিকার",requests:"আমার অনুরোধ",who:"আপনি কে?",resident:"নিবাসী · Resident",visitor:"দর্শনার্থী · Visitor",citizen:"নাগরিক · Citizen",hero:"আপনার সাথে কী হয়েছে?",lead:"আপনার ভাষায় এক বাক্যে লিখুন। আমরা বিনামূল্যে সঠিক কর্তৃপক্ষের জন্য আনুষ্ঠানিক চিঠি ও ফর্মের জন্য সংক্ষিপ্ত সারাংশ তৈরি করি, সাথে সংযুক্তির তালিকা, সময়সীমা ও সরকারি চ্যানেল।",notgov:"একটি বেসরকারি বিনামূল্যের সেবা — সরকারি সংস্থা নয়।",about:"হাক্কাক Zeusco-এর বিনামূল্যের সেবা: আপনি সমস্যা লেখেন, আমরা আরবিতে আনুষ্ঠানিক চিঠি তৈরি করি এবং সরকারি চ্যানেল দেখাই। কোনো অ্যাকাউন্ট নেই, এবং আমরা আপনার চিঠি কোনো কর্তৃপক্ষে পাঠাই না।",note:"হাক্কাক নিবাসী, দর্শনার্থী ও নাগরিক সবার জন্য — বিনামূল্যে, আরবিতে আনুষ্ঠানিক চিঠিসহ।",skip:"আপনার সমস্যা লেখার জায়গায় যান",routes:"সবচেয়ে বেশি চাওয়া পথ",hint:"আপনার পথ বেছে নিন, অথবা সমস্যা লিখুন, আমরা কর্তৃপক্ষ খুঁজে দেব"},
-    tl:{tag:"Libre lahat — wala kang babayaran, at ikaw mismo ang magpapasa mula sa sarili mong account",rights:"Mga karapatan ko",requests:"Mga kahilingan ko",who:"Sino ka?",resident:"Resident · مقيم",visitor:"Visitor · زائر",citizen:"Citizen · مواطن",hero:"Ano ang nangyari sa iyo?",lead:"Isulat sa isang pangungusap, sa sarili mong salita. Libre naming ihahanda ang pormal na liham at maikling buod para sa form ng tamang ahensya, kasama ang listahan ng mga kalakip, deadline at opisyal na channel.",notgov:"Pribado at libreng serbisyo — hindi ahensya ng gobyerno.",about:"Ang Haqqak ay libreng serbisyo mula sa Zeusco: ilalarawan mo ang problema, ihahanda namin ang pormal na liham sa Arabic, at ituturo ang opisyal na channel. Walang account, at hindi namin ipinapadala ang liham mo sa anumang ahensya.",note:"Ang Haqqak ay para sa residente, bisita at mamamayan — libre, may pormal na liham sa Arabic.",skip:"Lumaktaw sa paglalarawan ng problema",routes:"Pinakamadalas na ruta",hint:"Piliin ang ruta mo, o ilarawan ang problema at hahanapin namin ang ahensya"}
-  };
-  var t = S[lang]; if (!t) return;
-  var set = function(id, v){ var el = document.getElementById(id); if (el) el.textContent = v; };
-  set("t-tag", t.tag); set("t-rights", t.rights); set("t-requests", t.requests); set("t-who", t.who);
-  set("who-resident", t.resident); set("who-visitor", t.visitor); set("who-citizen", t.citizen);
-  set("t-hero", t.hero); set("t-lead", t.lead); set("t-notgov", t.notgov); set("t-about", t.about);
-  set("who-note", t.note); set("t-skip", t.skip); set("t-routes", t.routes); set("t-routes-hint", t.hint);
-})();
-</script>
 <script src="data.js" defer></script>
 <script src="app.js" defer></script>
 </body>

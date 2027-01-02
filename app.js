@@ -184,7 +184,7 @@
 
   function markArabicBits() {
     const ar = state.lang === "ar" ? null : "ar";
-    ["#t-app", ".foot-brand b", "#example-letter", "#out-letter", "#out-summary"].forEach(sel => {
+    ["#t-app", ".foot-brand b", "#out-letter", "#out-summary"].forEach(sel => {
       const el = $(sel); if (el) { if (ar) el.setAttribute("lang", "ar"); else el.setAttribute("lang", "ar"); }
     });
     $$("#routes small").forEach(el => { if (state.lang === "ar") el.removeAttribute("lang"); else el.setAttribute("lang", "ar"); });
@@ -200,10 +200,8 @@
       "t-hero": "hero", "t-lead": "lead", "t-notgov": "notgov", "t-about": "about", "t-routes": "routes", "t-routes-hint": "routes_hint", "t-problem-label": "problem_label", "t-privacy-note": "privacy_note",
       "t-style": "style", "style-formal": "formal", "style-brief": "brief", "t-name": "name", "t-ref": "ref", "t-city": "city", "t-generate": "generate",
       "t-rights-title": "rights_title", "t-rights-lead": "rights_lead", "t-req-title": "req_title", "t-req-lead": "req_lead", "t-foot1": "foot1", "t-foot2": "foot2", "t-terms": "terms", "t-privacy": "privacy",
-      "t-privacy-page": "privacy_page", "t-downloads": "downloads", "t-example-note": "example_note" };
+      "t-privacy-page": "privacy_page", "t-downloads": "downloads" };
     for (const [id, k] of Object.entries(map)) { const el = document.getElementById(id); if (el) el.textContent = t(k); }
-    const exampleBtn = $("#see-example");
-    if (exampleBtn) $("#t-example").textContent = exampleBtn.getAttribute("aria-expanded") === "true" ? t("example_hide") : t("example");
     $("#problem").placeholder = t("placeholder");
     $("#who-note").textContent = t("note_" + state.who);
     $("#guide-tabs").setAttribute("aria-label", t("guide_tabs"));
@@ -212,15 +210,17 @@
     syncSkip(); syncHeadings(); markArabicBits();
   }
 
+  // The cards are in index.html in Arabic. Only their text and selected state change here.
   function renderRoutes() {
-    const box = $("#routes");
-    box.innerHTML = HK.routes.map(r => {
-      const active = state.route === r.id ? " active" : "";
-      const alt = state.lang !== "ar" ? '<small lang="ar">' + esc(HK.routeNames[r.id].ar) + '</small>' : '<small class="route-alt-slot" aria-hidden="true">&nbsp;</small>';
-      if (r.big) return '<button class="route big' + active + '" data-route="' + r.id + '" aria-pressed="' + (state.route === r.id) + '"><b>' + esc(rname(r.id)) + '</b>' + alt + '<span class="chips">' + r.chips.map(c => '<span class="chip">' + esc(c) + '</span>').join("") + '</span></button>';
-      if (r.id === "other") return '<button class="route auto' + active + '" data-route="other" aria-pressed="' + (state.route === "other") + '"><b>' + esc(rname("other")) + '</b><small>' + esc(t("auto_hint")) + '</small></button>';
-      return '<button class="route' + active + '" data-route="' + r.id + '" aria-pressed="' + (state.route === r.id) + '"><b>' + esc(rname(r.id)) + '</b>' + alt + '</button>';
-    }).join("");
+    $$("#routes [data-route]").forEach(el => {
+      const id = el.dataset.route, on = state.route === id;
+      el.classList.toggle("active", on); el.setAttribute("aria-pressed", on);
+      $("b", el).textContent = rname(id);
+      if (id === "other") { $("small", el).textContent = t("auto_hint"); return; }
+      if (el.classList.contains("big")) return;
+      $("small", el)?.remove();
+      if (state.lang !== "ar") $("b", el).insertAdjacentHTML("afterend", '<small lang="ar">' + esc(HK.routeNames[id].ar) + '</small>');
+    });
   }
 
   function channelHtml(r) {
@@ -347,15 +347,6 @@
     setTimeout(() => window.print(), 50);
   }
 
-  function toggleExample() {
-    const box = $("#example-box");
-    const btn = $("#see-example");
-    const open = box.hidden;
-    box.hidden = !open;
-    btn.setAttribute("aria-expanded", open ? "true" : "false");
-    $("#t-example").textContent = open ? t("example_hide") : t("example");
-  }
-
   /* ---------- radio groups: roving tabindex + arrows (RTL-aware) ---------- */
   function selectRadio(group, el) { group.forEach(b => { const a = b === el; b.classList.toggle("active", a); b.setAttribute("aria-checked", a); b.tabIndex = a ? 0 : -1; }); }
   document.addEventListener("keydown", (e) => {
@@ -415,7 +406,6 @@
     if (el.dataset.route) { state.route = state.route === el.dataset.route ? null : el.dataset.route; renderRoutes(); if (state.route) $("#problem").focus({ preventScroll: true }); return; }
     if (el.dataset.style) { selectRadio($$(".seg-btn"), el); state.style = el.dataset.style; return; }
     if (el.id === "generate") return generate();
-    if (el.id === "see-example") return toggleExample();
     if (el.dataset.copy && state.current) { const k = el.dataset.copy; return copyText(k === "all" ? fullText(state.current) : state.current[k]); }
     if (el.id === "btn-print") return printItem(state.current);
     if (el.id === "btn-save" && state.current) return saveCurrent(state.current);
